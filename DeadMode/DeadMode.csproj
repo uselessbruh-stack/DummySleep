@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon />
+    <AssemblyName>DeadMode</AssemblyName>
+    <RootNamespace>DeadMode</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Copy Watchdog exe to main app output so it can be launched at runtime -->
+  <Target Name="CopyWatchdog" AfterTargets="Build">
+    <Copy SourceFiles="$(SolutionDir)DeadMode.Watchdog\bin\$(Configuration)\net8.0-windows\win-x64\DeadMode.Watchdog.exe"
+          DestinationFolder="$(OutputPath)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(SolutionDir)DeadMode.Watchdog\bin\$(Configuration)\net8.0-windows\win-x64\DeadMode.Watchdog.exe')" />
+  </Target>
+
+</Project>
