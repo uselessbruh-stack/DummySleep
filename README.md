@@ -4,6 +4,8 @@ A minimal, fail-safe Windows utility that creates a convincing "laptop is dead/u
 
 **Target:** Windows 11 x64 (ASUS Zenbook 14 OLED UX3405CA)
 
+![DeadMode preview](./preview.png)
+
 ## Quick Start
 
 ```powershell
